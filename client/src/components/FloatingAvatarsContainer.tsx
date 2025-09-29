@@ -10,6 +10,7 @@ const avatarImages = [
   { src: "@assets/img7.jpg", alt: "Avatar 7" },
   { src: "@assets/img8.jpg", alt: "Avatar 8" },
   { src: "@assets/img9.jpg", alt: "Avatar 9" },
+  { src: "@assets/img10.jpg", alt: "Avatar 10" },
 ];
 
 export default function FloatingAvatarsContainer() {
