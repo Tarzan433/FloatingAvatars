@@ -1,16 +1,16 @@
 import FloatingAvatar from './FloatingAvatar';
 
 const avatarImages = [
-  { src: "@assets/img1.jpg", alt: "Avatar 1" },
-  { src: "@assets/img2.jpg", alt: "Avatar 2" },
-  { src: "@assets/img3.jpg", alt: "Avatar 3" },
-  { src: "@assets/img4.jpg", alt: "Avatar 4" },
-  { src: "@assets/img5.jpg", alt: "Avatar 5" },
-  { src: "@assets/img6.jpg", alt: "Avatar 6" },
-  { src: "@assets/img7.jpg", alt: "Avatar 7" },
-  { src: "@assets/img8.jpg", alt: "Avatar 8" },
-  { src: "@assets/img9.jpg", alt: "Avatar 9" },
-  { src: "@assets/img10.jpg", alt: "Avatar 10" },
+  { src: "/img1.jpg", alt: "Avatar 1" },
+  { src: "/img2.jpg", alt: "Avatar 2" },
+  { src: "/img3.jpg", alt: "Avatar 3" },
+  { src: "/img4.jpg", alt: "Avatar 4" },
+  { src: "/img5.jpg", alt: "Avatar 5" },
+  { src: "/img6.jpg", alt: "Avatar 6" },
+  { src: "/img7.jpg", alt: "Avatar 7" },
+  { src: "/img8.jpg", alt: "Avatar 8" },
+  { src: "/img9.jpg", alt: "Avatar 9" },
+  { src: "/img10.jpg", alt: "Avatar 10" },
 ];
 
 export default function FloatingAvatarsContainer() {
