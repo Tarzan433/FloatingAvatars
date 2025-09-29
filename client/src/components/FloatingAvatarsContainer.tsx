@@ -15,25 +15,17 @@ const avatarImages = [
 
 export default function FloatingAvatarsContainer() {
   return (
-    <div className="fixed inset-0 overflow-hidden select-none bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
-      {/* Animated background elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-200/20 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute top-3/4 right-1/4 w-80 h-80 bg-purple-200/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
-        <div className="absolute bottom-1/4 left-1/3 w-72 h-72 bg-pink-200/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
-      </div>
-      
-      {/* Subtle grid pattern overlay */}
+    <div className="fixed inset-0 overflow-hidden select-none">
+      {/* Background image */}
       <div 
-        className="absolute inset-0 opacity-5"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: `
-            linear-gradient(rgba(0,0,0,.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(0,0,0,.1) 1px, transparent 1px)
-          `,
-          backgroundSize: '40px 40px'
+          backgroundImage: 'url(/background.jpg)'
         }}
       ></div>
+      
+      {/* Dark overlay for better avatar visibility */}
+      <div className="absolute inset-0 bg-black/20"></div>
       
       {/* Floating avatars */}
       {avatarImages.map((avatar, index) => (
