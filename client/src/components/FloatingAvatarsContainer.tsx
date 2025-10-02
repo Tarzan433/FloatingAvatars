@@ -10,7 +10,11 @@ const avatars = [
       alt: 'Avatar 5',
       onClick: () => window.open('https://x.com/Hawknad777/status/1973735837881008129?t=wc1Qln21nTB_XHRXIPEM9w&s=19', '_blank')
     },
-    { src: '/img6.jpg', alt: 'Avatar 6' },
+    { 
+      src: '/img6.jpg', 
+      alt: 'Avatar 6',
+      onClick: () => window.open('https://x.com/Hawknad777/status/1973755466347163914?t=HJBykoCgJLZ-vre_mkjFog&s=19', '_blank')
+    },
     { src: '/img7.jpg', alt: 'Avatar 7' },
     { src: '/img8.jpg', alt: 'Avatar 8' },
     { src: '/img9.jpg', alt: 'Avatar 9' },
