@@ -4,9 +4,10 @@ interface FloatingAvatarProps {
   src: string;
   alt: string;
   index: number;
+  onClick?: () => void;
 }
 
-export default function FloatingAvatar({ src, alt, index }: FloatingAvatarProps) {
+export default function FloatingAvatar({ src, alt, index, onClick }: FloatingAvatarProps) {
   const imgRef = useRef<HTMLImageElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [velocity, setVelocity] = useState({ dx: 0, dy: 0 });
@@ -70,7 +71,10 @@ export default function FloatingAvatar({ src, alt, index }: FloatingAvatarProps)
         left: `${position.x}px`,
         top: `${position.y}px`,
       }}
-      onClick={() => console.log(`Avatar ${index + 1} clicked!`)}
+      onClick={() => {
+        console.log(`Avatar ${index + 1} clicked!`);
+        onClick?.();
+      }}
       data-testid={`floating-avatar-${index}`}
     />
   );
