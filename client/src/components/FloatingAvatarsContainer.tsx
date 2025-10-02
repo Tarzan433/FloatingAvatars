@@ -8,7 +8,7 @@ const avatars = [
     { 
       src: '/img5.jpg', 
       alt: 'Avatar 5',
-      onClick: () => window.open('https://x.com/Hawknad777/status/1973735837881008129?t=wc1Qln21nTB_XHRXIPEM9w&s=19', '_blank')
+      onClick: () => window.open('https://x.com/Hawknad777/status/1973755466347163914?t=HJBykoCgJLZ-vre_mkjFog&s=19', '_blank')
     },
     { src: '/img6.jpg', alt: 'Avatar 6' },
     { src: '/img7.jpg', alt: 'Avatar 7' },
