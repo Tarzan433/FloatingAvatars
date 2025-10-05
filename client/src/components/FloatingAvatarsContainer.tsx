@@ -46,11 +46,7 @@ const avatars = [
       alt: 'Avatar 9',
       onClick: () => window.open('https://x.com/Hawknad777/status/1974554184935760170?t=gulYyd3iX3ika8za--lR3Q&s=19', '_blank')
     },
-    { 
-      src: '/img10.jpg', 
-      alt: 'Avatar 10',
-      onClick: () => window.open('https://snake-hawknad.netlify.app/', '_blank')
-    },
+    { src: '/img10.jpg', alt: 'Avatar 10' },
   ];
 
 export default function FloatingAvatarsContainer() {
