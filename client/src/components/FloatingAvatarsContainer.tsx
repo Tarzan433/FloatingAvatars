@@ -24,7 +24,7 @@ const avatars = [
     { 
       src: '/img5.jpg', 
       alt: 'Avatar 5',
-      onClick: () => window.open('https://x.com/Hawknad777/status/1973735837881008129?t=wc1Qln21nTB_XHRXIPEM9w&s=19', '_blank')
+      onClick: () => window.open('https://x.com/Hawknad777/status/1975238412249768366?t=cprUKSOoXj7y_vZGq8_PMg&s=19', '_blank')
     },
     { 
       src: '/img6.jpg', 
