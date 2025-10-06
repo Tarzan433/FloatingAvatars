@@ -9,19 +9,37 @@ export default function BackgroundMusic() {
     const audio = audioRef.current;
     if (!audio) return;
 
+    // Show button immediately
+    setShowButton(true);
+
     const tryAutoplay = async () => {
       try {
+        audio.volume = 1;
         await audio.play();
         setIsPlaying(true);
-        setShowButton(true);
       } catch (error) {
-        console.log('Autoplay blocked, showing play button');
+        console.log('Autoplay blocked, user interaction needed');
         setIsPlaying(false);
-        setShowButton(true);
       }
     };
 
+    // Try autoplay immediately
     tryAutoplay();
+
+    // Also try on any user interaction
+    const handleInteraction = () => {
+      if (!isPlaying && audio.paused) {
+        tryAutoplay();
+      }
+    };
+
+    document.addEventListener('click', handleInteraction, { once: true });
+    document.addEventListener('keydown', handleInteraction, { once: true });
+
+    return () => {
+      document.removeEventListener('click', handleInteraction);
+      document.removeEventListener('keydown', handleInteraction);
+    };
   }, []);
 
   const toggleMusic = async () => {
@@ -60,7 +78,7 @@ export default function BackgroundMusic() {
 
   return (
     <>
-      <audio ref={audioRef} loop>
+      <audio ref={audioRef} loop autoPlay>
         <source src="/Chog Lore.mp3" type="audio/mpeg" />
       </audio>
 
