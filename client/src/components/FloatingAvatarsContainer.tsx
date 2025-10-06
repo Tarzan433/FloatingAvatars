@@ -1,4 +1,5 @@
 import FloatingAvatar from './FloatingAvatar';
+import BackgroundMusic from './BackgroundMusic';
 
 const avatars = [
     { 
@@ -82,6 +83,9 @@ export default function FloatingAvatarsContainer() {
       <div className="absolute top-4 left-4 bg-white/80 backdrop-blur-sm rounded-lg px-3 py-2 text-gray-700 text-sm font-medium shadow-lg border border-white/50">
         Click on any avatar to interact!
       </div>
+
+      {/* Background Music */}
+      <BackgroundMusic />
     </div>
   );
 }
