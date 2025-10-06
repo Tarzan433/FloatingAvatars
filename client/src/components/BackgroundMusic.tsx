@@ -4,6 +4,7 @@ export default function BackgroundMusic() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [showButton, setShowButton] = useState(false);
+  const interactionHandledRef = useRef(false);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -28,7 +29,8 @@ export default function BackgroundMusic() {
 
     // Also try on any user interaction
     const handleInteraction = () => {
-      if (!isPlaying && audio.paused) {
+      if (!interactionHandledRef.current && audio.paused) {
+        interactionHandledRef.current = true;
         tryAutoplay();
       }
     };
