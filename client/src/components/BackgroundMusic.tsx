@@ -3,44 +3,63 @@ import { useEffect, useRef, useState } from 'react';
 export default function BackgroundMusic() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [showButton, setShowButton] = useState(false);
-  const interactionHandledRef = useRef(false);
+  const [showButton, setShowButton] = useState(true);
 
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
-
-    // Show button immediately
-    setShowButton(true);
 
     const tryAutoplay = async () => {
       try {
         audio.volume = 1;
         await audio.play();
         setIsPlaying(true);
+        return true;
       } catch (error) {
-        console.log('Autoplay blocked, user interaction needed');
         setIsPlaying(false);
+        return false;
       }
     };
 
     // Try autoplay immediately
-    tryAutoplay();
+    const attemptAutoplay = async () => {
+      const success = await tryAutoplay();
+      
+      if (!success) {
+        // If autoplay failed, start on first interaction
+        const handleFirstInteraction = async () => {
+          if (audio.paused) {
+            audio.volume = 1;
+            try {
+              await audio.play();
+              setIsPlaying(true);
+            } catch (err) {
+              console.log('Play failed:', err);
+            }
+          }
+        };
 
-    // Also try on any user interaction
-    const handleInteraction = () => {
-      if (!interactionHandledRef.current && audio.paused) {
-        interactionHandledRef.current = true;
-        tryAutoplay();
+        // Listen for any click or key press
+        const clickHandler = () => handleFirstInteraction();
+        const keyHandler = () => handleFirstInteraction();
+        
+        document.addEventListener('click', clickHandler, { once: true, capture: true });
+        document.addEventListener('keydown', keyHandler, { once: true, capture: true });
       }
     };
 
-    document.addEventListener('click', handleInteraction, { once: true });
-    document.addEventListener('keydown', handleInteraction, { once: true });
+    attemptAutoplay();
+
+    // Listen to audio events to sync state
+    const handlePlay = () => setIsPlaying(true);
+    const handlePause = () => setIsPlaying(false);
+    
+    audio.addEventListener('play', handlePlay);
+    audio.addEventListener('pause', handlePause);
 
     return () => {
-      document.removeEventListener('click', handleInteraction);
-      document.removeEventListener('keydown', handleInteraction);
+      audio.removeEventListener('play', handlePlay);
+      audio.removeEventListener('pause', handlePause);
     };
   }, []);
 
