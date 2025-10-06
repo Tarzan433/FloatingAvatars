@@ -30,7 +30,7 @@ const avatars = [
     { 
       src: '/img6.jpg', 
       alt: 'Avatar 6',
-      onClick: () => window.open('https://x.com/Hawknad777/status/1973755466347163914?t=HJBykoCgJLZ-vre_mkjFog&s=19', '_blank')
+      onClick: () => window.open('https://x.com/Hawknad777/status/1974772310168281100', '_blank')
     },
     { 
       src: '/img7.jpg', 
