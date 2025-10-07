@@ -21,12 +21,10 @@ export default function BackgroundMusic() {
       }
     };
 
-    // Try autoplay immediately
     const attemptAutoplay = async () => {
       const success = await tryAutoplay();
       
       if (!success) {
-        // If autoplay failed, start on first interaction
         const handleFirstInteraction = async () => {
           if (audio.paused) {
             audio.volume = 1;
@@ -39,7 +37,6 @@ export default function BackgroundMusic() {
           }
         };
 
-        // Listen for any click or key press
         const clickHandler = () => handleFirstInteraction();
         const keyHandler = () => handleFirstInteraction();
         
@@ -50,7 +47,6 @@ export default function BackgroundMusic() {
 
     attemptAutoplay();
 
-    // Listen to audio events to sync state
     const handlePlay = () => setIsPlaying(true);
     const handlePause = () => setIsPlaying(false);
     
@@ -107,13 +103,23 @@ export default function BackgroundMusic() {
         <button
           onClick={toggleMusic}
           data-testid="button-toggle-music"
-          className="fixed bottom-6 right-6 px-6 py-3 bg-white/10 backdrop-blur-md text-white rounded-full border border-white/20 shadow-lg hover:bg-white/20 transition-all duration-300 animate-float"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 
+                     px-3 py-2 sm:px-6 sm:py-3
+                     text-xs sm:text-sm
+                     bg-white/10 backdrop-blur-md text-white 
+                     rounded-full border border-white/20 shadow-lg 
+                     hover:bg-white/20 active:bg-white/30
+                     transition-all duration-300 
+                     animate-float
+                     touch-manipulation select-none
+                     z-10"
           style={{
             animation: 'float 3s ease-in-out infinite',
             boxShadow: '0 0 20px rgba(255, 255, 255, 0.3), 0 0 40px rgba(255, 255, 255, 0.2)'
           }}
         >
-          {isPlaying ? '⏸ Pause Music' : '🎵 Play Music'}
+          <span className="inline sm:hidden">{isPlaying ? '⏸' : '🎵'}</span>
+          <span className="hidden sm:inline">{isPlaying ? '⏸ Pause Music' : '🎵 Play Music'}</span>
         </button>
       )}
 

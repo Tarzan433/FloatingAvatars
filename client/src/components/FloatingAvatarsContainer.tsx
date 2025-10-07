@@ -56,7 +56,7 @@ const avatars = [
 
 export default function FloatingAvatarsContainer() {
   return (
-    <div className="fixed inset-0 overflow-hidden select-none">
+    <div className="fixed inset-0 overflow-hidden select-none touch-none">
       {/* Background image */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -79,9 +79,16 @@ export default function FloatingAvatarsContainer() {
         />
       ))}
 
-      {/* Instruction text with better styling */}
-      <div className="absolute top-4 left-4 bg-white/80 backdrop-blur-sm rounded-lg px-3 py-2 text-gray-700 text-sm font-medium shadow-lg border border-white/50">
-        Click on any avatar to interact!
+      {/* Instruction text with responsive styling */}
+      <div className="absolute top-2 left-2 sm:top-4 sm:left-4 
+                      bg-white/80 backdrop-blur-sm rounded-lg 
+                      px-2 py-1 sm:px-3 sm:py-2 
+                      text-gray-700 text-xs sm:text-sm font-medium 
+                      shadow-lg border border-white/50
+                      max-w-[200px] sm:max-w-none
+                      z-10">
+        <span className="hidden sm:inline">Click on any avatar to interact!</span>
+        <span className="inline sm:hidden">Tap avatars!</span>
       </div>
 
       {/* Background Music */}
