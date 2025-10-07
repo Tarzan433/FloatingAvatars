@@ -1,0 +1,11 @@
+[build]
+  # Build command for Netlify
+  command = "npm run build:netlify"
+  # Directory to deploy
+  publish = "dist"
+
+[[redirects]]
+  # Redirect all routes to index.html for client-side routing
+  from = "/*"
+  to = "/index.html"
+  status = 200
